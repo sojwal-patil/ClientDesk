@@ -1,4 +1,5 @@
 import * as React from "react";
+import { CheckCircle2, PauseCircle, UserPlus } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 import type { ClientStatus, TaskPriority, TaskStatus } from "@/types/crm";
 
@@ -11,12 +12,12 @@ export type BadgeTone =
   | "slate";
 
 const toneClasses: Record<BadgeTone, string> = {
-  neutral: "bg-slate-100/80 text-slate-700 ring-slate-900/[0.08]",
-  indigo: "bg-indigo-50/80 text-indigo-700 ring-indigo-600/15",
-  emerald: "bg-emerald-50/80 text-emerald-700 ring-emerald-600/15",
-  amber: "bg-amber-50/80 text-amber-800 ring-amber-600/15",
-  rose: "bg-rose-50/80 text-rose-700 ring-rose-600/15",
-  slate: "bg-slate-100/80 text-slate-600 ring-slate-900/[0.08]",
+  neutral: "bg-slate-100 text-slate-700 ring-slate-900/10",
+  indigo: "bg-indigo-50 text-indigo-800 ring-indigo-600/25",
+  emerald: "bg-emerald-50 text-emerald-800 ring-emerald-600/25",
+  amber: "bg-amber-50 text-amber-800 ring-amber-600/25",
+  rose: "bg-rose-50 text-rose-800 ring-rose-600/25",
+  slate: "bg-slate-100 text-slate-600 ring-slate-400/30",
 };
 
 const dotClasses: Record<BadgeTone, string> = {
@@ -60,16 +61,21 @@ export function Badge({
   );
 }
 
-const CLIENT_STATUS_MAP: Record<ClientStatus, { label: string; tone: BadgeTone }> = {
-  LEAD: { label: "Lead", tone: "indigo" },
-  ACTIVE: { label: "Active", tone: "emerald" },
-  INACTIVE: { label: "Inactive", tone: "slate" },
+const CLIENT_STATUS_MAP: Record<
+  ClientStatus,
+  { label: string; tone: BadgeTone; icon: React.ComponentType<{ className?: string; strokeWidth?: number; "aria-hidden"?: boolean }> }
+> = {
+  LEAD: { label: "Lead", tone: "indigo", icon: UserPlus },
+  ACTIVE: { label: "Active", tone: "emerald", icon: CheckCircle2 },
+  INACTIVE: { label: "Inactive", tone: "slate", icon: PauseCircle },
 };
 
 export function ClientStatusBadge({ status }: { status: ClientStatus }) {
   const cfg = CLIENT_STATUS_MAP[status];
+  const Icon = cfg.icon;
   return (
-    <Badge tone={cfg.tone} dot>
+    <Badge tone={cfg.tone} className="px-2.5 py-0.5">
+      <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} aria-hidden />
       {cfg.label}
     </Badge>
   );
