@@ -66,6 +66,13 @@ export const authService = {
     });
   },
 
+  async startDemoSession(): Promise<UserProfile> {
+    const res = await authFetch<{ user: UserProfile }>("/auth/demo", {
+      method: "POST",
+    });
+    return res.user;
+  },
+
   async logout(): Promise<void> {
     await authFetch<{ ok: boolean }>("/auth/logout", {
       method: "POST",

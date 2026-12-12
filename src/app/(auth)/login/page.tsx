@@ -18,6 +18,7 @@ export default function LoginPage() {
   const [unverifiedEmail, setUnverifiedEmail] = React.useState<string | null>(null);
   const [resendMessage, setResendMessage] = React.useState<string | null>(null);
   const [resending, setResending] = React.useState(false);
+  const [demoLoading, setDemoLoading] = React.useState(false);
   const [resetCounter, setResetCounter] = React.useState(0);
 
   const {
@@ -69,6 +70,19 @@ export default function LoginPage() {
       setSubmitError(getErrorMessage(error, "Unable to resend verification email."));
     } finally {
       setResending(false);
+    }
+  };
+
+  const handleDemoLogin = async () => {
+    setDemoLoading(true);
+    setSubmitError(null);
+    try {
+      await authService.startDemoSession();
+      router.push("/overview");
+      router.refresh();
+    } catch (error) {
+      setSubmitError(getErrorMessage(error, "Unable to start demo workspace."));
+      setDemoLoading(false);
     }
   };
 
@@ -155,10 +169,27 @@ export default function LoginPage() {
             <p className="text-xs text-rose-600">{errors.turnstileToken.message}</p>
           )}
 
-          <Button type="submit" className="w-full" loading={isSubmitting}>
+          <Button type="submit" className="w-full" loading={isSubmitting} disabled={demoLoading}>
             Sign in
           </Button>
         </form>
+
+        <div className="my-4 flex items-center gap-3">
+          <div className="h-px flex-1 bg-slate-200" />
+          <span className="text-xs text-slate-400">or</span>
+          <div className="h-px flex-1 bg-slate-200" />
+        </div>
+
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full"
+          onClick={handleDemoLogin}
+          loading={demoLoading}
+          disabled={isSubmitting}
+        >
+          Try live demo (no signup required)
+        </Button>
 
         <p className="mt-5 text-center text-xs text-slate-500">
           Don&apos;t have an account?{" "}

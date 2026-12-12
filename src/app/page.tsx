@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { getServerSession } from "@/lib/auth/session";
 import { LandingNavbar } from "@/components/landing/LandingNavbar";
+import { DemoButton } from "@/components/landing/DemoButton";
 import {
   ActivityTimelinePreview,
   ClientDirectoryPreview,
@@ -199,20 +200,17 @@ export default async function LandingPage() {
                   <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 </Link>
               ) : (
-                <Link
-                  href="/register"
-                  className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-[8px] bg-[#5035ED] px-6 text-[15px] font-medium text-white hover:bg-[#4328D8] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5035ED] focus-visible:ring-offset-2"
-                >
-                  Get started
-                  <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-                </Link>
+                <>
+                  <Link
+                    href="/register"
+                    className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-[8px] bg-[#5035ED] px-6 text-[15px] font-medium text-white hover:bg-[#4328D8] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5035ED] focus-visible:ring-offset-2"
+                  >
+                    Get started
+                    <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                  </Link>
+                  <DemoButton />
+                </>
               )}
-              <a
-                href="#features"
-                className="inline-flex h-11 w-full sm:w-auto items-center justify-center rounded-[8px] border border-[#E5E7EB] bg-white px-6 text-[15px] font-medium text-[#101828] hover:bg-[#F8F9FC] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5035ED] focus-visible:ring-offset-2"
-              >
-                Explore features
-              </a>
             </div>
           </div>
 
