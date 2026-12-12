@@ -4,7 +4,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Database, LogOut, RotateCcw, Sparkles } from "lucide-react";
+import { CheckCircle2, LogOut, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -125,7 +125,7 @@ export function SettingsView() {
     <div>
       <PageHeader
         title="Settings"
-        description="Manage your profile details, display preferences, and Phase 1 data adapter context."
+        description="Manage your profile details and display preferences"
       />
 
       {error && (
@@ -265,38 +265,23 @@ export function SettingsView() {
           </Card>
         </div>
 
-        {/* Development Context & Data Adapter Card */}
+        {/* Account Session Card */}
         <div className="space-y-6">
           <Card>
             <CardHeader>
               <div className="flex items-center gap-2">
-                <Database className="h-4 w-4 text-indigo-600" aria-hidden="true" />
-                <CardTitle>Data Provider Context</CardTitle>
+                <ShieldCheck className="h-4 w-4 text-indigo-600" strokeWidth={1.5} aria-hidden="true" />
+                <CardTitle>Account Session</CardTitle>
               </div>
-              <Badge tone={providerMode === "api" ? "emerald" : "indigo"}>
-                {providerMode === "api" ? "Express API" : "Dev Local Adapter"}
+              <Badge tone={providerMode === "api" ? "emerald" : "indigo"} dot>
+                {providerMode === "api" ? "Active" : "Local Demo"}
               </Badge>
             </CardHeader>
             <CardContent className="space-y-3 text-xs text-slate-600 leading-relaxed">
               {providerMode === "local" ? (
                 <>
                   <p>
-                    <strong className="font-medium text-slate-900">
-                      Phase 1 Development Mode:
-                    </strong>{" "}
-                    Records are currently stored in your browser&apos;s{" "}
-                    <code className="rounded bg-slate-100 px-1 py-0.5 text-[11px]">
-                      localStorage
-                    </code>{" "}
-                    via the separated development adapter (not PostgreSQL).
-                  </p>
-                  <p>
-                    User authentication and PostgreSQL persistence will be connected
-                    via the Express.js backend in Phase 2 by setting{" "}
-                    <code className="rounded bg-slate-100 px-1 py-0.5 text-[11px]">
-                      NEXT_PUBLIC_DATA_PROVIDER=api
-                    </code>
-                    .
+                    Records are stored locally in this browser for offline preview.
                   </p>
                   <div className="space-y-2 border-t border-slate-100 pt-3">
                     <Button
@@ -317,19 +302,15 @@ export function SettingsView() {
                       disabled={workspaceBusy}
                     >
                       <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                      Clear local workspace
+                      Clear workspace
                     </Button>
                   </div>
                 </>
               ) : (
                 <div className="space-y-3">
                   <p>
-                    <strong className="font-medium text-slate-900">
-                      Authenticated Session Active:
-                    </strong>{" "}
-                    Your account, clients, tasks, notes, and activity are persisted
-                    in PostgreSQL and isolated to your user account via HTTP-only
-                    session cookies.
+                    You are signed in to your ClientDesk workspace. Sign out below
+                    to end your session on this device.
                   </p>
                   <div className="border-t border-slate-100 pt-3">
                     <Button
@@ -343,7 +324,7 @@ export function SettingsView() {
                         router.refresh();
                       }}
                     >
-                      <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                      <LogOut className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                       Sign out
                     </Button>
                   </div>
